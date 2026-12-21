@@ -1,5 +1,6 @@
 
 const DATA={"scenes": [{}, {}, {}, {}, {"name": "Works", "w": 1440, "h": 630, "items": [{"kind": "image", "name": "Gallery / Card 01", "key": "room", "x": 761, "y": 38, "w": 175, "h": 98.44, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 02", "key": "scared", "x": 480, "y": 103, "w": 175, "h": 98.44, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 03", "key": "right-place", "x": 685, "y": 138, "w": 113.14, "h": 160.0, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 04", "key": "castle", "x": 792, "y": 245, "w": 175, "h": 75.57, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 05", "key": "garden-walls", "x": 374, "y": 286, "w": 175, "h": 123.72, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 06", "key": "lamb", "x": 840, "y": 367, "w": 175, "h": 91.27, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 07", "key": "ell", "x": 579, "y": 398, "w": 175, "h": 159.88, "rotation": 0, "opacity": 1}, {"kind": "image", "name": "Gallery / Card 08", "key": "vink", "x": 579, "y": 462, "w": 163.54, "h": 160.0, "rotation": 0, "opacity": 1}, {"kind": "text", "name": "Work / Title 1", "text": "Environment", "x": 24, "y": 175, "w": 390, "h": 45, "size": 30, "font": "display", "color": "#000000", "align": "LEFT"}, {"kind": "text", "name": "Work / Title 2", "text": "Character design", "x": 24, "y": 241, "w": 390, "h": 45, "size": 30, "font": "display", "color": "#000000", "align": "LEFT"}, {"kind": "text", "name": "Work / Title 3", "text": "Illustration", "x": 24, "y": 307, "w": 390, "h": 45, "size": 30, "font": "display", "color": "#000000", "align": "LEFT"}, {"kind": "text", "name": "Work / Title 4", "text": "In the Right Place", "x": 24, "y": 373, "w": 390, "h": 45, "size": 30, "font": "display", "color": "#000000", "align": "LEFT"}, {"kind": "text", "name": "Work / Title 5", "text": "Beyond the Garden Walls", "x": 24, "y": 439, "w": 390, "h": 45, "size": 30, "font": "display", "color": "#000000", "align": "LEFT"}]}], "assets": {"room": "assets/room.jpg", "scared": "assets/scared.jpg", "right-place": "assets/right-place.jpg", "castle": "assets/castle.jpg", "garden-walls": "assets/garden-walls.jpg", "lamb": "assets/lamb.jpg", "ell": "assets/ell.jpg", "vink": "assets/vink.jpg", "castle-sketches": "assets/castle-sketches.jpg", "castle-base-form-tone": "assets/castle-base-form-tone.jpg", "castle-orthographics": "assets/castle-orthographics.jpg", "castle-color-keys": "assets/castle-color-keys.jpg", "castle-black-white": "assets/castle-black-white.jpg", "castle-final": "assets/castle-final.jpg"}, "works": {"room": {"title": "Room concept", "type": "CONCEPT ART", "group": 0, "width": 1600, "height": 900}, "scared": {"title": "I’m Scared!", "type": "ILLUSTRATION", "group": 2, "width": 1920, "height": 1080}, "right-place": {"title": "In the Right Place", "type": "2D ANIMATION", "group": 3, "width": 3508, "height": 4961}, "castle": {"title": "The Forgotten Keep", "type": "CONCEPT ART", "group": 0, "width": 2501, "height": 1080, "description": "A visual development piece depicting a hidden citadel bathed in morning light amidst steep rocky cliffs. The goal was to build a captivating setting that evokes storytelling through dramatic scale and soft environmental lighting.", "process": [{"key": "castle-sketches", "title": "Sketches"}, {"key": "castle-base-form-tone", "title": "Base Form & Tone"}, {"key": "castle-orthographics", "title": "Orthographics"}, {"key": "castle-color-keys", "title": "Color Keys"}, {"key": "castle-black-white", "title": "Black & White"}, {"key": "castle-final", "title": "Final"}]}, "garden-walls": {"title": "Beyond the Garden Walls", "type": "PITCH DECK", "group": 4, "width": 3508, "height": 2480}, "lamb": {"title": "Lamb character study", "type": "CHARACTERS", "group": 1, "width": 4755, "height": 2480}, "ell": {"title": "Ell", "type": "CHARACTERS", "group": 1, "width": 2916, "height": 2664}, "vink": {"title": "Vink", "type": "CHARACTERS", "group": 1, "width": 2911, "height": 2848}}, "groups": [{"title": "Environment", "type": "CONCEPT ART"}, {"title": "Character design", "type": "CHARACTERS"}, {"title": "Illustration", "type": "ILLUSTRATION"}, {"title": "In the Right Place", "type": "2D ANIMATION"}, {"title": "Beyond the Garden Walls", "type": "PITCH DECK"}]};
+history.scrollRestoration='manual';
 const page=document.querySelector('#page'),sections=[];
 const plan=[{i:4,id:'work',cls:'work'}];
 for(const p of plan){const section=document.createElement('section');section.id=p.id;section.className='section '+p.cls;section.setAttribute('aria-label',DATA.scenes[p.i].name);const stage=document.createElement('div');stage.className='stage';const canvas=document.createElement('div');canvas.className='canvas';stage.append(canvas);section.append(stage);page.append(section);sections.push({canvas,p});
@@ -24,42 +25,40 @@ function wake(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
 const vortexStage=document.querySelector('#work .stage');
 const vortexKeys=Object.keys(DATA.works);
 const vortexLayer=document.createElement('div');vortexLayer.className='vortex-gallery';
-vortexLayer.innerHTML='<div class="vortex-light" aria-hidden="true"><div class="vortex-beams"></div><div class="vortex-source"></div></div><canvas class="vortex-webgl" aria-hidden="true"></canvas><div class="vortex-hit-layer"></div><div class="vortex-meta"><p class="vortex-counter"><span>01</span> / 08</p><h2>Room concept</h2><p class="vortex-kind">CONCEPT ART</p><p class="vortex-hint">scroll to travel · click a work to open</p></div><button type="button" class="vortex-index-toggle" aria-expanded="false" aria-controls="vortex-index">Index <sup>08</sup></button><div id="vortex-index" class="vortex-index" hidden></div><nav class="vortex-progress" aria-label="Choose artwork"></nav><span class="vortex-live" role="status" aria-live="polite"></span>';
+vortexLayer.innerHTML='<div class="vortex-light" aria-hidden="true"><div class="vortex-beams"></div><div class="vortex-source"></div></div><canvas class="vortex-webgl" aria-hidden="true"></canvas><div class="vortex-hit-layer"></div><div class="vortex-meta"><p class="vortex-counter"><span>01</span> / 08</p><h2>Room concept</h2><p class="vortex-kind">CONCEPT ART</p><p class="vortex-hint">scroll to travel · click a work to open</p></div><nav class="vortex-progress" aria-label="Choose artwork"></nav><span class="vortex-hover-label" aria-hidden="true" hidden></span><span class="vortex-live" role="status" aria-live="polite"></span>';
 vortexStage.append(vortexLayer);vortexStage.tabIndex=0;vortexStage.setAttribute('aria-label','Works. Scroll or use the arrow keys to travel. Enter opens the current work.');
 const vortexSurface=vortexLayer.querySelector('canvas'),vortexHit=vortexLayer.querySelector('.vortex-hit-layer');
 const vortexCards=[...document.querySelectorAll('[data-gallery]')].map((n,i)=>{const img=n.querySelector('img');n.removeAttribute('style');n.classList.add('vortex-card-target');vortexHit.append(n);img.draggable=false;return {n,img,key:n.dataset.artwork,i,texture:null,bounds:null,hover:0};});
-const vortexMeta=vortexLayer.querySelector('.vortex-meta'),vortexIndex=vortexLayer.querySelector('.vortex-index'),vortexToggle=vortexLayer.querySelector('.vortex-index-toggle'),vortexProgress=vortexLayer.querySelector('.vortex-progress');
+const vortexMeta=vortexLayer.querySelector('.vortex-meta'),vortexProgress=vortexLayer.querySelector('.vortex-progress'),vortexTooltip=vortexLayer.querySelector('.vortex-hover-label');
 let animationProgress=0,vortexTravel=0,vortexTarget=0,vortexIndexActive=-1,vortexLast=performance.now(),vortexPX=0,vortexPY=0,vortexHover=-1,vortexNeedsPaint=true,vortexAvailable=false;
 const vortexMax=vortexKeys.length-1;
 for(const [i,key] of vortexKeys.entries()){
- const info=DATA.works[key],row=document.createElement('button');row.type='button';row.className='vortex-index-row';row.innerHTML='<img alt="" src="'+DATA.assets[key]+'"><span><strong>'+info.title+'</strong><small>'+info.type+'</small></span><span class="vortex-index-number">'+String(i+1).padStart(2,'0')+'</span>';
- row.addEventListener('click',()=>{vortexIndex.hidden=true;vortexToggle.setAttribute('aria-expanded','false');travelTo(i);});vortexIndex.append(row);
+ const info=DATA.works[key];
  const tick=document.createElement('button');tick.type='button';tick.setAttribute('aria-label','Go to '+info.title);tick.innerHTML='<span></span>';tick.addEventListener('click',()=>travelTo(i));vortexProgress.append(tick);
 }
-vortexToggle.addEventListener('click',()=>{const open=vortexIndex.hidden;vortexIndex.hidden=!open;vortexToggle.setAttribute('aria-expanded',String(open));if(open)vortexIndex.querySelector('button').focus();});
-vortexLayer.addEventListener('keydown',e=>{if(e.key==='Escape'&&!vortexIndex.hidden){vortexIndex.hidden=true;vortexToggle.setAttribute('aria-expanded','false');vortexToggle.focus();}});
-function travelTo(index){const section=document.getElementById('work'),range=Math.max(1,section.offsetHeight-innerHeight);window.scrollTo({top:scrollY+section.getBoundingClientRect().top+Math.max(0,Math.min(vortexMax,index))/vortexMax*range,behavior:reduced?'instant':'smooth'});}
-vortexStage.addEventListener('keydown',e=>{if(e.target.closest('.vortex-index,.vortex-index-toggle,.vortex-progress')||document.body.classList.contains('project-open'))return;let next=null;if(['ArrowRight','ArrowDown'].includes(e.key))next=Math.min(vortexMax,Math.round(vortexTarget)+1);if(['ArrowLeft','ArrowUp'].includes(e.key))next=Math.max(0,Math.round(vortexTarget)-1);if(e.key==='Home')next=0;if(e.key==='End')next=vortexMax;if(next!==null){e.preventDefault();travelTo(next);}else if(e.key==='Enter'&&e.target===vortexStage){e.preventDefault();openProject(vortexKeys[Math.round(vortexTarget)],vortexStage);}});
-vortexCards.forEach(c=>{c.n.addEventListener('pointerenter',()=>{vortexHover=c.i;wake()});c.n.addEventListener('pointerleave',()=>{vortexHover=-1;wake()});c.n.addEventListener('focus',()=>{vortexHover=c.i;wake()});c.n.addEventListener('blur',()=>{vortexHover=-1;wake()});});
+function travelTo(index){const section=document.getElementById('work'),range=Math.max(1,section.offsetHeight-innerHeight);window.scrollTo({top:scrollY+section.getBoundingClientRect().top+Math.max(0,Math.min(vortexMax,index))/vortexMax*.88*range,behavior:reduced?'instant':'smooth'});}
+vortexStage.addEventListener('keydown',e=>{if(e.target.closest('.vortex-progress')||document.body.classList.contains('project-open'))return;let next=null;if(['ArrowRight','ArrowDown'].includes(e.key))next=Math.min(vortexMax,Math.round(vortexTarget)+1);if(['ArrowLeft','ArrowUp'].includes(e.key))next=Math.max(0,Math.round(vortexTarget)-1);if(e.key==='Home')next=0;if(e.key==='End')next=vortexMax;if(next!==null){e.preventDefault();travelTo(next);}else if(e.key==='Enter'&&e.target===vortexStage){e.preventDefault();openProject(vortexKeys[Math.round(vortexTarget)],vortexStage);}});
+vortexCards.forEach(c=>{c.n.addEventListener('pointerenter',e=>{vortexHover=c.i;if(e.pointerType!=='touch'){vortexTooltip.textContent=DATA.works[c.key].title+' · View';vortexTooltip.hidden=false;}wake()});c.n.addEventListener('pointerleave',()=>{vortexHover=-1;vortexTooltip.hidden=true;wake()});c.n.addEventListener('focus',()=>{vortexHover=c.i;wake()});c.n.addEventListener('blur',()=>{vortexHover=-1;vortexTooltip.hidden=true;wake()});});
+vortexLayer.addEventListener('pointermove',e=>{const r=vortexStage.getBoundingClientRect();vortexTooltip.style.left=Math.min(r.width-180,Math.max(12,e.clientX-r.left+14))+'px';vortexTooltip.style.top=e.clientY-r.top+16+'px';});
 function handleGlobePointer(){/* Pointer positions are shared with the site's background. */}
 const vgl=vortexSurface.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:false,powerPreference:'low-power'});
 let vortexPaint=()=>{};
 if(vgl&&!reduced){try{
  const gl=vgl;
- const vs=`attribute vec2 position;varying vec2 uv;uniform vec3 center;uniform vec3 tilt;uniform vec2 dimensions;uniform float aspect;uniform float focal;uniform float lift;
+ const vs=`attribute vec2 position;varying vec2 uv;uniform vec3 center;uniform vec3 tilt;uniform vec2 dimensions;uniform vec2 offset;uniform float aspect;uniform float focal;uniform float lift;
  void main(){uv=position+.5;vec3 p=vec3(position*dimensions,position.x*position.x*1.8-.15);p.y+=position.x*position.x*.14;
  float cy=cos(tilt.y),sy=sin(tilt.y),cx=cos(tilt.x),sx=sin(tilt.x),cz=cos(tilt.z),sz=sin(tilt.z);
  p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);p.xy=mat2(cz,sz,-sz,cz)*p.xy;p.z+=lift;p+=center;
- float distance=6.8-p.z;gl_Position=vec4(p.x*focal/aspect+distance*.06,p.y*focal,0.,distance);}`;
+ float distance=6.8-p.z;gl_Position=vec4(p.x*focal/aspect+distance*offset.x,p.y*focal+distance*offset.y,0.,distance);}`;
  const fs=`precision mediump float;varying vec2 uv;uniform sampler2D image;uniform float fog;uniform float hover;
  void main(){vec3 c=texture2D(image,vec2(uv.x,1.-uv.y)).rgb;
  float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));float border=1.-smoothstep(.001,.008,edge);c=mix(c,vec3(1.),border*(.35+hover*.4));
- float shade=.96+.055*cos((uv.x-.5)*3.14159);c*=shade;gl_FragColor=vec4(c,fog*smoothstep(0.,.004,edge));}`;
+ vec2 corner=max(abs(uv-.5)-vec2(.475),0.);float rounded=1.-smoothstep(.022,.028,length(corner));float shade=.96+.055*cos((uv.x-.5)*3.14159);c*=shade;gl_FragColor=vec4(c,fog*smoothstep(0.,.004,edge)*rounded);}`;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
  const vertices=[];const columns=44,rows=8;for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){const a=x/columns-.5,b=y/rows-.5,c=(x+1)/columns-.5,d=(y+1)/rows-.5;vertices.push(a,b,c,b,a,d,a,d,c,b,c,d);}
  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- const u=Object.fromEntries(['center','tilt','dimensions','aspect','focal','lift','image','fog','hover'].map(n=>[n,gl.getUniformLocation(program,n)]));
+ const u=Object.fromEntries(['center','tilt','dimensions','offset','aspect','focal','lift','image','fog','hover'].map(n=>[n,gl.getUniformLocation(program,n)]));
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.uniform1i(u.image,0);
  const upload=c=>{if(!c.img.complete||!c.img.naturalWidth)return;c.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,c.texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c.img);vortexNeedsPaint=true;wake();};
  vortexCards.forEach(c=>{c.img.addEventListener('load',()=>upload(c),{once:true});if(c.img.complete)upload(c);});
@@ -67,13 +66,13 @@ if(vgl&&!reduced){try{
  vortexPaint=(dt)=>{
   const width=vortexStage.clientWidth,height=vortexStage.clientHeight,ratio=Math.min(devicePixelRatio||1,1.5);if(vortexSurface.width!==Math.round(width*ratio)||vortexSurface.height!==Math.round(height*ratio)){vortexSurface.width=Math.round(width*ratio);vortexSurface.height=Math.round(height*ratio);gl.viewport(0,0,vortexSurface.width,vortexSurface.height);}
   gl.useProgram(program);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(u.aspect,width/height);
-  const mobile=width<700,rad=mobile?3.2:3.65,scale=1,driftX=vortexPX*(mobile?.12:.3),driftY=vortexPY*.17;gl.uniform1f(u.focal,mobile?1.25:2.05);
-  const poses=[];for(let i=0;i<16;i++){let t=i-vortexTravel;while(t<-.82)t+=16;const c=vortexCards[i%8];const theta=-2.1+t*1.02;const depth=t*1.42;const x=Math.cos(theta)*rad+driftX,y=Math.sin(theta)*rad*(mobile?1.25:.94)+driftY;
+  const mobile=width<700,rad=mobile?2.6:4,radY=mobile?2.1:2.7,scale=1,centerY=mobile?.54:.56,driftX=vortexPX*(mobile?.12:.3),driftY=vortexPY*.17;gl.uniform1f(u.focal,mobile?.95:2.05);gl.uniform2f(u.offset,.06,1-centerY*2);
+  const poses=[];for(let i=0;i<16;i++){let t=i-vortexTravel;while(t<-.82)t+=16;const c=vortexCards[i%8];const theta=2.2+t*1.02;const depth=t*1.42;const x=Math.cos(theta)*rad+driftX,y=Math.sin(theta)*radY+driftY;
    poses.push({c,t,theta,depth,x,y});}
   poses.sort((a,b)=>b.depth-a.depth);vortexCards.forEach(c=>{c.bounds=null;c.n.style.pointerEvents='none';c.n.tabIndex=-1;});
-  for(const pose of poses){const {c,t,theta,depth}=pose;if(!c.texture)continue;const focal=height*(mobile?.625:1.025),dist=6.8+depth;
-   const lift=c.i===vortexHover?.32:0,artRatio=c.img.naturalWidth/c.img.naturalHeight,cw=artRatio<1?2.15:3.35,ch=cw/artRatio;gl.uniform3f(u.center,pose.x*scale,pose.y*scale,-depth);gl.uniform3f(u.tilt,Math.cos(theta)*.07,Math.sin(theta)*.25,Math.sin(theta)*.13);gl.uniform2f(u.dimensions,cw,ch);gl.uniform1f(u.lift,lift);gl.uniform1f(u.fog,(1-smooth(7,21,depth)*.96)*(1-smooth(-.65,-.82,t)));gl.uniform1f(u.hover,c.i===vortexHover?1:0);gl.bindTexture(gl.TEXTURE_2D,c.texture);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
-   if(depth<10&&(!c.bounds||depth<c.bounds.depth)){const w=cw*focal/dist,h=ch*focal/dist,cx=width*.53+pose.x*scale*focal/dist,cy=height*.5-pose.y*scale*focal/dist;c.bounds={x:cx-w/2,y:cy-h/2,w,h,depth};}
+  for(const pose of poses){const {c,t,theta,depth}=pose;if(!c.texture)continue;const focal=height*(mobile?.475:1.025),dist=6.8+depth;
+   const lift=c.i===vortexHover?.32:0,artRatio=c.img.naturalWidth/c.img.naturalHeight,cw=artRatio<1?2.15:3.35,ch=cw/artRatio;gl.uniform3f(u.center,pose.x*scale,pose.y*scale,-depth);gl.uniform3f(u.tilt,-Math.cos(theta)*.16,Math.sin(theta)*.32,-Math.sin(theta)*.25);gl.uniform2f(u.dimensions,cw,ch);gl.uniform1f(u.lift,lift);gl.uniform1f(u.fog,(1-smooth(7,21,depth)*.96)*(1-smooth(-.65,-.82,t)));gl.uniform1f(u.hover,c.i===vortexHover?1:0);gl.bindTexture(gl.TEXTURE_2D,c.texture);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
+   if(depth<10&&(!c.bounds||depth<c.bounds.depth)){const w=cw*focal/dist,h=ch*focal/dist,cx=width*.53+pose.x*scale*focal/dist,cy=height*centerY-pose.y*scale*focal/dist;c.bounds={x:cx-w/2,y:cy-h/2,w,h,depth};}
   }
   for(const c of vortexCards){if(!c.bounds){c.n.hidden=true;continue;}const b=c.bounds;c.n.hidden=false;Object.assign(c.n.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px',zIndex:String(Math.round(100-b.depth)),pointerEvents:'auto'});c.n.tabIndex=c.i===vortexIndexActive?0:-1;}
  };
@@ -84,13 +83,25 @@ function updateGallery(progress){
  animationProgress=progress;const now=performance.now(),dt=Math.max(.001,Math.min(.06,(now-vortexLast)/1000));vortexLast=now;
  const rect=document.querySelector('#work').getBoundingClientRect(),visible=rect.top<innerHeight&&rect.bottom>0,centered=rect.top<=2&&rect.bottom>=innerHeight-2;
  document.body.classList.toggle('vortex-visible',centered&&!document.body.classList.contains('contact-open'));
- vortexTarget=progress*vortexMax;if(!visible)return;
+ const arrival=smooth(.08,.95,(innerHeight-rect.top)/innerHeight),departure=1-smooth(.94,1,progress);vortexLayer.style.opacity=vortexAvailable?arrival*departure:1;vortexLayer.style.pointerEvents=arrival*departure>.2?'auto':'none';
+ vortexTarget=Math.min(1,progress/.88)*vortexMax;if(!visible)return;
  const before=vortexTravel,oldPX=vortexPX,oldPY=vortexPY;vortexTravel+= (vortexTarget-vortexTravel)*(reduced?1:1-Math.exp(-5.5*dt));vortexPX+=(px-vortexPX)*(1-Math.exp(-4*dt));vortexPY+=(py-vortexPY)*(1-Math.exp(-4*dt));
  const current=Math.min(vortexMax,Math.max(0,Math.round(vortexTravel)));
  if(current!==vortexIndexActive){vortexIndexActive=current;const info=DATA.works[vortexKeys[current]];vortexMeta.querySelector('h2').textContent=info.title;vortexMeta.querySelector('.vortex-kind').textContent=info.type;vortexMeta.querySelector('.vortex-counter span').textContent=String(current+1).padStart(2,'0');vortexLayer.querySelector('.vortex-live').textContent=(current+1)+' of 8: '+info.title;[...vortexProgress.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));}
  vortexLayer.style.setProperty('--vortex-turn',vortexTravel*24+'deg');
  if(vortexAvailable)vortexPaint(dt);
  if(!reduced&&(Math.abs(vortexTarget-vortexTravel)>.0001||Math.abs(oldPX-vortexPX)+Math.abs(oldPY-vortexPY)>.0001||vortexNeedsPaint)){vortexNeedsPaint=false;wake();}
+}
+
+function animateProjectPeel(key,trigger){
+ const image=projectDialog.querySelector('.project-image'),wrap=projectDialog.querySelector('.project-image-wrap');
+ const source=trigger?.matches?.('[data-gallery]')?trigger:document.querySelector('[data-artwork="'+key+'"]');
+ projectDialog.querySelectorAll('.project-peel').forEach(n=>n.remove());image.style.opacity='1';
+ if(!projectDialog.querySelector('.project-brand')){const brand=document.createElement('img');brand.className='project-brand';brand.alt='Azaliya';brand.src=document.querySelector('#fixed-nav .brand-logo-dark').src;projectDialog.append(brand);}
+ if(reduced||!source||!source.getBoundingClientRect().width)return;
+ const from=source.getBoundingClientRect(),to=wrap.getBoundingClientRect(),fly=new Image();fly.src=DATA.assets[key];fly.alt='';fly.className='project-peel';fly.setAttribute('aria-hidden','true');projectDialog.append(fly);image.style.opacity='0';
+ const animation=fly.animate([{left:from.left+'px',top:from.top+'px',width:from.width+'px',height:from.height+'px',transform:'perspective(1000px) rotateY(-12deg) rotateZ(10deg)',borderRadius:'9px'},{left:to.left+'px',top:to.top+'px',width:to.width+'px',height:to.height+'px',transform:'perspective(1000px) rotateY(0deg) rotateZ(0deg)',borderRadius:'0px'}],{duration:760,easing:'cubic-bezier(.22,1,.36,1)',fill:'both'});
+ animation.finished.catch(()=>{}).finally(()=>{image.style.opacity='1';fly.remove();});
 }
 
 // Silhouette aperture + projected light + radial God Rays, following the reference.
@@ -152,10 +163,10 @@ Object.assign(aboutDarkLayer.style,{position:'absolute',inset:'0',pointerEvents:
 document.querySelector('#atmosphere').append(aboutDarkLayer);
 let aboutDarkProgress=0;
 function updateAboutTone(){
- const top=aboutSection.getBoundingClientRect().top;
- aboutDarkProgress=clamp((innerHeight*.95-top)/(innerHeight*.88));
- const eased=aboutDarkProgress*aboutDarkProgress*(3-2*aboutDarkProgress);
- aboutDarkLayer.style.opacity=eased;
+ const progress=smooth(.08,.96,scrollY/Math.max(1,hero.offsetHeight));
+ aboutDarkProgress=progress;aboutDarkLayer.style.background='#000';aboutDarkLayer.style.opacity=progress;
+ document.body.classList.toggle('gallery-dark',progress>.3);
+ const ink=Math.round(8+237*smooth(.12,.62,progress));hero.querySelector('h1').style.color='rgb('+ink+','+ink+','+ink+')';
  document.querySelector('#contact').style.background='#000';
 }
 const flipCard=document.querySelector('.about-flip-card');
@@ -203,7 +214,7 @@ projectDialog.querySelector('#project-title').textContent=work.title;
 projectDialog.querySelector('.project-description').textContent=work.description||work.type;
 const process=work.process||[];projectDialog.querySelector('.project-process').hidden=!process.length;projectDialog.querySelector('[data-section="process"]').hidden=!process.length;
 const holder=projectDialog.querySelector('.project-process-images');holder.replaceChildren();process.forEach((asset,index)=>{const info=typeof asset==='string'?{key:asset,title:'Process'}:asset;const step=document.createElement('section');step.className='project-step';step.id='project-step-'+index;const heading=document.createElement('h2');heading.textContent=info.title;const img=new Image();img.src=DATA.assets[info.key];img.alt=work.title+' — '+info.title;img.decoding='async';step.append(heading,img);holder.append(step)});
-document.body.style.paddingRight=(innerWidth-document.documentElement.clientWidth)+'px';document.body.style.overflow='hidden';document.body.classList.add('project-open');projectDialog.showModal();projectScroll.scrollTop=0;requestAnimationFrame(()=>projectDialog.classList.add('is-open'));}
+document.body.style.paddingRight=(innerWidth-document.documentElement.clientWidth)+'px';document.body.style.overflow='hidden';document.body.classList.add('project-open');projectDialog.showModal();projectScroll.scrollTop=0;animateProjectPeel(key,trigger);requestAnimationFrame(()=>projectDialog.classList.add('is-open'));}
 projectDialog.querySelector('.project-close').addEventListener('click',closeProject);projectDialog.addEventListener('cancel',e=>{e.preventDefault();closeProject()});projectDialog.addEventListener('click',e=>{if(e.target===projectDialog)closeProject()});
 projectDialog.querySelectorAll('[data-section]').forEach(button=>button.addEventListener('click',()=>{const section=projectDialog.querySelector('#project-'+button.dataset.section);projectScroll.scrollTo({top:section.offsetTop-36,behavior:'smooth'})}));
 projectScroll.addEventListener('scroll',()=>{const process=projectDialog.querySelector('.project-process');const inProcess=!process.hidden&&process.getBoundingClientRect().top<innerHeight*.65;projectDialog.querySelectorAll('[data-section]').forEach(b=>b.setAttribute('aria-current',String((b.dataset.section==='process')===inProcess)))});

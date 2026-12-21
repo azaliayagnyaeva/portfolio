@@ -87,6 +87,8 @@ html{scroll-behavior:smooth}body{background:#c06e84;color:#000;overflow-x:hidden
 
 
 
+
+
 /* Vortex: original curved WebGL cards, helix camera and luminous vanishing point. */
 .section.work{height:850svh}.work .stage{min-height:560px;background:#eae8e3;isolation:isolate}.work .canvas{display:none}.vortex-gallery{position:absolute;inset:0;overflow:hidden;color:#121212;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 53% 50%,#fbfaf7 0,#eeece7 32%,#e5e3de 100%)}
 .vortex-light{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vortex-beams{position:absolute;width:160vmax;height:160vmax;left:53%;top:50%;transform:translate(-50%,-50%) rotate(var(--vortex-turn,0deg));background:repeating-conic-gradient(from 4deg,transparent 0deg 17deg,#fff6 20deg,transparent 24deg 43deg);filter:blur(9px);opacity:.7;mask-image:radial-gradient(circle,#000 0,transparent 63%)}
@@ -108,4 +110,14 @@ html{scroll-behavior:smooth}body{background:#c06e84;color:#000;overflow-x:hidden
 .vortex-index{background:#1c1a21f5;box-shadow:0 20px 70px #0008;border:1px solid #ffffff14}.vortex-index-row{color:#f5eef1}.vortex-index-row img{background:#302b34}.vortex-index-row small,.vortex-index-number{color:#aaa0ac}
 .vortex-progress{border-color:#aaa0ac50}.vortex-progress button span{background:#aaa0ac70}
 .vortex-visible #fixed-nav nav .nav-normal-image,.vortex-visible #fixed-nav nav .nav-hover-image{filter:none}.vortex-visible #fixed-nav .brand-logo{opacity:0}.vortex-visible #fixed-nav .brand-logo-dark{opacity:1}
+/* Continuous Home → Works → About background; no pink surface behind About. */
+.az-hero{height:100svh;min-height:560px}.az-hero h1{font-size:min(11.8vw,24svh);bottom:clamp(20px,2vw,32px)}
+.work .stage,.vortex-gallery{background:transparent}.vortex-gallery{will-change:opacity}.vortex-gallery:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 53% 56%,#16131a88,transparent 62%)}
+.az-about{background:#000!important}.gallery-dark #fixed-nav .brand-logo{opacity:0}.gallery-dark #fixed-nav .brand-logo-dark{opacity:1}
+.vortex-light{--source-y:56%}.vortex-beams{top:var(--source-y);filter:blur(2px);opacity:.4;background:repeating-conic-gradient(from 14deg,transparent 0deg 42deg,#e5dce575 43deg,transparent 44deg 45deg)}
+.vortex-source{top:var(--source-y);width:3vmin;height:3vmin;filter:blur(3px);box-shadow:0 0 18px 10px #fff8fbc9,0 0 48px 24px #f6dce64d,0 0 100px 55px #c06e841a}
+.vortex-hover-label{position:absolute;z-index:8;pointer-events:none;white-space:nowrap;background:#f5f3ef;color:#222;border-radius:30px;padding:8px 13px;font:500 12px/1.2 "Segoe UI",Arial,sans-serif;box-shadow:0 4px 20px #0003}.vortex-hover-label:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#c06e84}.vortex-hover-label[hidden]{display:none}
+.project-dialog{inset:0;height:100svh;max-height:none;background:#060609e0;transform:none;transition:opacity .4s;box-shadow:none}.project-dialog::backdrop{background:#0004}.project-dialog.is-open{transform:none}.project-scroll{padding:clamp(120px,19vh,180px) 4.3vw 80px}.project-main{gap:4vw;grid-template-columns:1.12fr .8fr}.project-copy{padding-right:0}.project-copy h2{font-size:clamp(28px,3.5vw,54px);letter-spacing:-.045em;line-height:1.1}.project-close{top:24px;right:3.4%;background:#17151b;border-color:#fff2}.project-brand{position:absolute;top:25px;left:3.4%;width:104px;height:auto;object-fit:contain;pointer-events:none}.project-peel{position:fixed;z-index:4;object-fit:contain;pointer-events:none;will-change:transform,left,top,width,height}.vortex-flat{background:#000}
+@media(max-width:700px){.az-hero{min-height:480px}.vortex-light{--source-y:54%}.vortex-meta h2{font-size:clamp(32px,9.4vw,42px)}.project-main{grid-template-columns:1fr;gap:28px}.project-scroll{padding:105px 20px 50px}.project-copy h2{font-size:30px}.project-brand{top:20px;left:22px;width:90px}.project-close{top:20px;right:22px}}
+@media(prefers-reduced-motion:reduce){.vortex-gallery,.project-dialog{transition:none}.project-peel{display:none}}
 
