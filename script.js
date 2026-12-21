@@ -53,7 +53,7 @@ if(vgl&&!reduced){try{
  float distance=6.8-p.z;gl_Position=vec4(p.x*focal/aspect+distance*.06,p.y*focal,0.,distance);}`;
  const fs=`precision mediump float;varying vec2 uv;uniform sampler2D image;uniform float ratio;uniform float fog;uniform float hover;
  void main(){vec2 p=uv;float frame=3.35/2.14;vec3 matte=vec3(.96,.945,.93);if(ratio>frame)p.y=(p.y-.5)*(ratio/frame)+.5;else p.x=(p.x-.5)*(frame/ratio)+.5;
- vec3 c=matte;if(p.x>=0.&&p.x<=1.&&p.y>=0.&&p.y<=1.)c=texture2D(image,vec2(p.x,1.-p.y)).rgb;
+ vec3 c=texture2D(image,vec2(clamp(p.x,0.,1.),1.-clamp(p.y,0.,1.))).rgb;
  float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));float border=1.-smoothstep(.001,.008,edge);c=mix(c,vec3(1.),border*(.35+hover*.4));
  float shade=.96+.055*cos((uv.x-.5)*3.14159);c*=shade;gl_FragColor=vec4(c,fog*smoothstep(0.,.004,edge));}`;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}

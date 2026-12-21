@@ -85,6 +85,8 @@ html{scroll-behavior:smooth}body{background:#c06e84;color:#000;overflow-x:hidden
 
 
 
+
+
 /* Vortex: original curved WebGL cards, helix camera and luminous vanishing point. */
 .section.work{height:850svh}.work .stage{min-height:560px;background:#eae8e3;isolation:isolate}.work .canvas{display:none}.vortex-gallery{position:absolute;inset:0;overflow:hidden;color:#121212;font-family:"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 53% 50%,#fbfaf7 0,#eeece7 32%,#e5e3de 100%)}
 .vortex-light{position:absolute;inset:0;pointer-events:none;overflow:hidden}.vortex-beams{position:absolute;width:160vmax;height:160vmax;left:53%;top:50%;transform:translate(-50%,-50%) rotate(var(--vortex-turn,0deg));background:repeating-conic-gradient(from 4deg,transparent 0deg 17deg,#fff6 20deg,transparent 24deg 43deg);filter:blur(9px);opacity:.7;mask-image:radial-gradient(circle,#000 0,transparent 63%)}
@@ -99,8 +101,9 @@ html{scroll-behavior:smooth}body{background:#c06e84;color:#000;overflow-x:hidden
 /* Dark theme requested for Works. */
 .work .stage{background:#101014}.vortex-gallery{color:#f5eef1;background:radial-gradient(ellipse at 53% 50%,#34303a 0,#18171d 32%,#101014 74%)}
 .vortex-beams{opacity:.3;background:repeating-conic-gradient(from 4deg,transparent 0deg 17deg,#e5dce566 20deg,transparent 24deg 43deg)}
-.vortex-source{background:#fff8fb;box-shadow:0 0 24px 12px #fff8fbbb,0 0 65px 35px #f6dce64d,0 0 140px 75px #c06e841a}
+.vortex-source{background:#fff8fb;filter:blur(3px);box-shadow:0 0 24px 16px #fff8fbcc,0 0 65px 35px #f6dce64d,0 0 140px 75px #c06e841a}
 .vortex-meta{text-shadow:0 2px 24px #10101488}.vortex-counter{color:#99949e}.vortex-counter span{color:#f5eef1}.vortex-hint{color:#99949e}
+.vortex-meta:after{content:"";position:absolute;inset:-35px -35px -65px -5vw;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#101014e6,#101014b3 65%,transparent);filter:blur(14px)}
 .vortex-index-toggle{color:#f5eef1;background:#ffffff12;border:1px solid #ffffff17}.vortex-index-toggle:is(:hover,:focus-visible){background:#ffffff23}
 .vortex-index{background:#1c1a21f5;box-shadow:0 20px 70px #0008;border:1px solid #ffffff14}.vortex-index-row{color:#f5eef1}.vortex-index-row img{background:#302b34}.vortex-index-row small,.vortex-index-number{color:#aaa0ac}
 .vortex-progress{border-color:#aaa0ac50}.vortex-progress button span{background:#aaa0ac70}
