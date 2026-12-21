@@ -46,21 +46,20 @@ const vgl=vortexSurface.getContext('webgl',{alpha:true,antialias:true,premultipl
 let vortexPaint=()=>{};
 if(vgl&&!reduced){try{
  const gl=vgl;
- const vs=`attribute vec2 position;varying vec2 uv;uniform vec3 center;uniform vec3 tilt;uniform float aspect;uniform float focal;uniform float lift;
- void main(){uv=position+.5;vec3 p=vec3(position.x*3.35,position.y*2.14,position.x*position.x*1.8-.15);p.y+=position.x*position.x*.14;
+ const vs=`attribute vec2 position;varying vec2 uv;uniform vec3 center;uniform vec3 tilt;uniform vec2 dimensions;uniform float aspect;uniform float focal;uniform float lift;
+ void main(){uv=position+.5;vec3 p=vec3(position*dimensions,position.x*position.x*1.8-.15);p.y+=position.x*position.x*.14;
  float cy=cos(tilt.y),sy=sin(tilt.y),cx=cos(tilt.x),sx=sin(tilt.x),cz=cos(tilt.z),sz=sin(tilt.z);
  p=vec3(p.x*cy+p.z*sy,p.y,-p.x*sy+p.z*cy);p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);p.xy=mat2(cz,sz,-sz,cz)*p.xy;p.z+=lift;p+=center;
  float distance=6.8-p.z;gl_Position=vec4(p.x*focal/aspect+distance*.06,p.y*focal,0.,distance);}`;
- const fs=`precision mediump float;varying vec2 uv;uniform sampler2D image;uniform float ratio;uniform float fog;uniform float hover;
- void main(){vec2 p=uv;float frame=3.35/2.14;vec3 matte=vec3(.96,.945,.93);if(ratio>frame)p.y=(p.y-.5)*(ratio/frame)+.5;else p.x=(p.x-.5)*(frame/ratio)+.5;
- vec3 c=texture2D(image,vec2(clamp(p.x,0.,1.),1.-clamp(p.y,0.,1.))).rgb;
+ const fs=`precision mediump float;varying vec2 uv;uniform sampler2D image;uniform float fog;uniform float hover;
+ void main(){vec3 c=texture2D(image,vec2(uv.x,1.-uv.y)).rgb;
  float edge=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));float border=1.-smoothstep(.001,.008,edge);c=mix(c,vec3(1.),border*(.35+hover*.4));
  float shade=.96+.055*cos((uv.x-.5)*3.14159);c*=shade;gl_FragColor=vec4(c,fog*smoothstep(0.,.004,edge));}`;
  function shader(type,source){const s=gl.createShader(type);gl.shaderSource(s,source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
  const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
  const vertices=[];const columns=44,rows=8;for(let y=0;y<rows;y++)for(let x=0;x<columns;x++){const a=x/columns-.5,b=y/rows-.5,c=(x+1)/columns-.5,d=(y+1)/rows-.5;vertices.push(a,b,c,b,a,d,a,d,c,b,c,d);}
  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,'position');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
- const u=Object.fromEntries(['center','tilt','aspect','focal','lift','image','ratio','fog','hover'].map(n=>[n,gl.getUniformLocation(program,n)]));
+ const u=Object.fromEntries(['center','tilt','dimensions','aspect','focal','lift','image','fog','hover'].map(n=>[n,gl.getUniformLocation(program,n)]));
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);gl.uniform1i(u.image,0);
  const upload=c=>{if(!c.img.complete||!c.img.naturalWidth)return;c.texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,c.texture);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c.img);vortexNeedsPaint=true;wake();};
  vortexCards.forEach(c=>{c.img.addEventListener('load',()=>upload(c),{once:true});if(c.img.complete)upload(c);});
@@ -73,8 +72,8 @@ if(vgl&&!reduced){try{
    poses.push({c,t,theta,depth,x,y});}
   poses.sort((a,b)=>b.depth-a.depth);vortexCards.forEach(c=>{c.bounds=null;c.n.style.pointerEvents='none';c.n.tabIndex=-1;});
   for(const pose of poses){const {c,t,theta,depth}=pose;if(!c.texture)continue;const focal=height*(mobile?.625:1.025),dist=6.8+depth;
-   const lift=c.i===vortexHover?.32:0;gl.uniform3f(u.center,pose.x*scale,pose.y*scale,-depth);gl.uniform3f(u.tilt,Math.cos(theta)*.07,Math.sin(theta)*.25,Math.sin(theta)*.13);gl.uniform1f(u.lift,lift);gl.uniform1f(u.ratio,c.img.naturalWidth/c.img.naturalHeight);gl.uniform1f(u.fog,(1-smooth(7,21,depth)*.96)*(1-smooth(-.65,-.82,t)));gl.uniform1f(u.hover,c.i===vortexHover?1:0);gl.bindTexture(gl.TEXTURE_2D,c.texture);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
-   if(depth<10&&(!c.bounds||depth<c.bounds.depth)){const w=3.35*focal/dist,h=2.14*focal/dist,cx=width*.53+pose.x*scale*focal/dist,cy=height*.5-pose.y*scale*focal/dist;c.bounds={x:cx-w/2,y:cy-h/2,w,h,depth};}
+   const lift=c.i===vortexHover?.32:0,artRatio=c.img.naturalWidth/c.img.naturalHeight,cw=artRatio<1?2.15:3.35,ch=cw/artRatio;gl.uniform3f(u.center,pose.x*scale,pose.y*scale,-depth);gl.uniform3f(u.tilt,Math.cos(theta)*.07,Math.sin(theta)*.25,Math.sin(theta)*.13);gl.uniform2f(u.dimensions,cw,ch);gl.uniform1f(u.lift,lift);gl.uniform1f(u.fog,(1-smooth(7,21,depth)*.96)*(1-smooth(-.65,-.82,t)));gl.uniform1f(u.hover,c.i===vortexHover?1:0);gl.bindTexture(gl.TEXTURE_2D,c.texture);gl.drawArrays(gl.TRIANGLES,0,vertices.length/2);
+   if(depth<10&&(!c.bounds||depth<c.bounds.depth)){const w=cw*focal/dist,h=ch*focal/dist,cx=width*.53+pose.x*scale*focal/dist,cy=height*.5-pose.y*scale*focal/dist;c.bounds={x:cx-w/2,y:cy-h/2,w,h,depth};}
   }
   for(const c of vortexCards){if(!c.bounds){c.n.hidden=true;continue;}const b=c.bounds;c.n.hidden=false;Object.assign(c.n.style,{left:b.x+'px',top:b.y+'px',width:b.w+'px',height:b.h+'px',zIndex:String(Math.round(100-b.depth)),pointerEvents:'auto'});c.n.tabIndex=c.i===vortexIndexActive?0:-1;}
  };
