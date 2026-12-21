@@ -20,6 +20,7 @@ const selectedTitle=document.createElement('div');selectedTitle.textContent='WOR
 Object.assign(selectedTitle.style,{position:'absolute',left:'0',width:'1440px',top:'0',fontSize:'156px',textAlign:'center',lineHeight:'.94',pointerEvents:'none',whiteSpace:'pre',zIndex:'300'});workCanvas.append(selectedTitle);
 const categoryKeys=['p','nordy','abstract-shapes','h','mfh','kadoo'];
 // Original WebGL implementation: curved artwork sheets in a perspective helix.
+function wake(){if(!ticking){ticking=true;requestAnimationFrame(update);}}
 const vortexStage=document.querySelector('#work .stage');
 const vortexKeys=Object.keys(DATA.works);
 const vortexLayer=document.createElement('div');vortexLayer.className='vortex-gallery';
