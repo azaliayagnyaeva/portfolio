@@ -1,5 +1,30 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><link rel="stylesheet" href="styles.css"><title>Azaliya — Concept Artist & 2D Animator</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Azaliya — concept artist and 2D animator. Works and contact.">
-<header id="fixed-nav"><a class="az-logo" href="#top" aria-label="Azaliya — home"><img class="brand-logo" src="assets/255d7e8e79af.png" alt="Azaliya" width="104" height="36"><img class="brand-logo brand-logo-dark" src="assets/288d26c22d80.png" alt="" aria-hidden="true" width="104" height="36"></a><nav aria-label="Main navigation"><a class="nav-link" href="#work" style="--art-ratio:2.769230769230769;--art-x:46.2962962962963%;--art-y:64.70588235294117%"><span class="nav-word">work</span><img class="nav-normal-image" src="assets/9c449db2ea54.png" alt="" aria-hidden="true"><img class="nav-hover-image" src="assets/47993bc7d9cb.png" alt="" aria-hidden="true"></a><a class="nav-link" href="#about" style="--art-ratio:2.55;--art-x:47.05882352941176%;--art-y:62.96296296296296%"><span class="nav-word">about</span><img class="nav-normal-image" src="assets/325388c8380f.png" alt="" aria-hidden="true"><img class="nav-hover-image" src="assets/bf000cf7c2fa.png" alt="" aria-hidden="true"></a><a class="nav-link" href="#contact" style="--art-ratio:2.207547169811321;--art-x:47.863247863247864%;--art-y:60.0%"><span class="nav-word">contact</span><img class="nav-normal-image" src="assets/09be03f24532.png" alt="" aria-hidden="true"><img class="nav-hover-image" src="assets/14528b1fd82b.png" alt="" aria-hidden="true"></a></nav></header><main id="page"></main>
+<!doctype html><html lang="en"><meta charset="utf-8"><link rel="stylesheet" href="styles.css"><title>Azaliya — Concept Artist & 2D Animator</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Azaliya — concept artist and 2D animator. Works and contact.">
+<dialog id="splash" aria-label="Azaliya"><img src="assets/288d26c22d80.png" width="1225" height="429" fetchpriority="high" alt="Azaliya"></dialog>
+<script data-splash>
+(() => {
+  const splash = document.getElementById('splash');
+  if (!splash.showModal) return splash.remove();
+  splash.showModal();
+  const finish = () => {
+    clearTimeout(timer);
+    splash.close();
+    splash.remove();
+  };
+  const timer = setTimeout(finish, 1100);
+  splash.addEventListener('animationend', finish, {once:true});
+  splash.addEventListener('cancel', finish, {once:true});
+})();
+</script>
+<header id="fixed-nav"><a class="az-logo" href="#top" aria-label="Azaliya — home"><img class="brand-logo" src="assets/255d7e8e79af.png" alt="Azaliya" width="104" height="36"><img class="brand-logo brand-logo-dark" src="assets/288d26c22d80.png" alt="" aria-hidden="true" width="104" height="36"></a><nav aria-label="Main navigation"><a class="nav-link" href="#work" style="--art-ratio:2.769230769230769;--art-x:46.2962962962963%;--art-y:64.70588235294117%"><span class="nav-word">work</span><img class="nav-normal-image" src="assets/9c449db2ea54.png" alt="" aria-hidden="true"><img class="nav-hover-image" src="assets/47993bc7d9cb.png" alt="" aria-hidden="true"></a><a class="nav-link" href="#about" style="--art-ratio:2.55;--art-x:47.05882352941176%;--art-y:62.96296296296296%"><span class="nav-word">about</span><img class="nav-normal-image" src="assets/325388c8380f.png" alt="" aria-hidden="true"><img class="nav-hover-image" src="assets/bf000cf7c2fa.png" alt="" aria-hidden="true"></a><a class="nav-link" href="#contact" style="--art-ratio:2.207547169811321;--art-x:47.863247863247864%;--art-y:60.0%"><span class="nav-word">contact</span><img class="nav-normal-image" src="assets/09be03f24532.png" alt="" aria-hidden="true"><img class="nav-hover-image" src="assets/14528b1fd82b.png" alt="" aria-hidden="true"></a></nav>
+<div class="language">
+ <button type="button" id="language-button" aria-label="Language, EN" aria-expanded="false" aria-controls="language-options">EN</button>
+ <div class="language-options" id="language-options" role="group" aria-label="Language" hidden>
+  <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
+  <button type="button" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
+ </div>
+</div>
+
+</header><main id="page"></main>
 <div id="atmosphere" aria-hidden="true"><div class="light one"></div><div class="light two"></div><div class="light three"></div></div>
 
 
